@@ -1,0 +1,174 @@
+import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
+import Layout from "@/components/Layout";
+import { ArrowRight, Target, TrendingUp, Users, Settings, XCircle, CheckCircle, Search, Package, Megaphone, UserCheck } from "lucide-react";
+import agencyOffice from "@/assets/agency-office.jpg";
+
+const problems = [
+  { icon: XCircle, text: "Ne trouvent pas assez de clients" },
+  { icon: XCircle, text: "Ne savent pas structurer leurs offres" },
+  { icon: XCircle, text: "N'ont pas de système d'acquisition clair" },
+  { icon: XCircle, text: "Manquent d'organisation interne" },
+];
+
+const solutions = [
+  { icon: CheckCircle, text: "Structurer votre offre de services" },
+  { icon: CheckCircle, text: "Mettre en place un système d'acquisition client" },
+  { icon: CheckCircle, text: "Améliorer votre organisation interne" },
+  { icon: CheckCircle, text: "Optimiser vos processus de vente" },
+  { icon: CheckCircle, text: "Construire une agence rentable et professionnelle" },
+];
+
+const services = [
+  {
+    icon: Search,
+    title: "Audit stratégique d'agence",
+    desc: "Analyse complète de votre positionnement, offre et stratégie d'acquisition.",
+  },
+  {
+    icon: Package,
+    title: "Structuration d'offre",
+    desc: "Nous vous aidons à créer une offre claire, rentable et attractive.",
+  },
+  {
+    icon: Megaphone,
+    title: "Système d'acquisition",
+    desc: "Création d'un funnel, stratégie LinkedIn ou Instagram, génération de leads.",
+  },
+  {
+    icon: UserCheck,
+    title: "Coaching personnalisé",
+    desc: "Accompagnement stratégique pour développer votre agence étape par étape.",
+  },
+];
+
+const Index = () => {
+  return (
+    <Layout>
+      {/* Hero */}
+      <section className="bg-hero text-hero-foreground relative overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,hsl(25_95%_55%/0.08),transparent_60%)]" />
+        <div className="container mx-auto px-4 py-24 md:py-36 relative z-10">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+              <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6 animate-fade-in-up">
+                Agency Builder –{" "}
+                <span className="text-gradient-accent">Nous structurons et développons</span> votre agence digitale
+              </h1>
+              <p className="text-lg md:text-xl text-hero-foreground/70 mb-8 max-w-2xl animate-fade-in-up" style={{ animationDelay: "0.15s" }}>
+                Nous aidons les freelances et agences marketing à trouver des clients, organiser leurs services et scaler leur activité.
+              </p>
+              <div className="flex flex-wrap gap-4 animate-fade-in-up" style={{ animationDelay: "0.3s" }}>
+                <Button variant="accent" size="lg" asChild>
+                  <Link to="/contact">
+                    Réserver un diagnostic gratuit <ArrowRight className="ml-1" size={18} />
+                  </Link>
+                </Button>
+                <Button variant="heroOutline" size="lg" asChild>
+                  <Link to="/services">Découvrir nos services</Link>
+                </Button>
+              </div>
+            </div>
+            <div className="hidden md:block animate-fade-in-up" style={{ animationDelay: "0.2s" }}>
+              <img src={agencyOffice} alt="Notre agence digitale" className="rounded-2xl shadow-2xl border border-hero-foreground/10" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Problem */}
+      <section className="py-20 bg-section-alt">
+        <div className="container mx-auto px-4">
+          <div className="max-w-3xl mx-auto text-center mb-12">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-4">Le problème</h2>
+            <p className="text-muted-foreground text-lg">
+              Aujourd'hui, beaucoup de freelances et agences marketing :
+            </p>
+          </div>
+          <div className="grid sm:grid-cols-2 gap-6 max-w-2xl mx-auto">
+            {problems.map((p, i) => (
+              <div
+                key={i}
+                className="flex items-start gap-3 bg-card rounded-lg p-5 shadow-sm border border-destructive/10 animate-fade-in-up"
+                style={{ animationDelay: `${i * 0.1}s` }}
+              >
+                <p.icon className="text-destructive shrink-0 mt-0.5" size={20} />
+                <span className="text-card-foreground font-medium">{p.text}</span>
+              </div>
+            ))}
+          </div>
+          <p className="text-center mt-8 text-muted-foreground font-medium">
+            Résultat : <span className="text-destructive">revenus instables et croissance bloquée.</span>
+          </p>
+        </div>
+      </section>
+
+      {/* Solution */}
+      <section className="py-20">
+        <div className="container mx-auto px-4">
+          <div className="max-w-3xl mx-auto text-center mb-12">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-4">Notre solution</h2>
+            <p className="text-muted-foreground text-lg">
+              Chez Agency Builder, nous vous aidons à :
+            </p>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-4xl mx-auto">
+            {solutions.map((s, i) => (
+              <div
+                key={i}
+                className="flex items-start gap-3 bg-card rounded-lg p-5 shadow-sm border animate-fade-in-up"
+                style={{ animationDelay: `${i * 0.1}s` }}
+              >
+                <s.icon className="text-accent shrink-0 mt-0.5" size={20} />
+                <span className="text-card-foreground font-medium">{s.text}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Services */}
+      <section className="py-20 bg-section-alt">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-4">Nos services</h2>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto">
+            {services.map((s, i) => (
+              <div
+                key={i}
+                className="bg-card rounded-xl p-6 shadow-sm border hover:shadow-md hover:border-accent/30 transition-all duration-300 group animate-fade-in-up"
+                style={{ animationDelay: `${i * 0.1}s` }}
+              >
+                <div className="w-12 h-12 rounded-lg bg-gradient-accent flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                  <s.icon className="text-accent-foreground" size={22} />
+                </div>
+                <h3 className="font-display text-lg font-bold text-card-foreground mb-2">{s.title}</h3>
+                <p className="text-sm text-muted-foreground">{s.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="bg-hero text-hero-foreground py-20">
+        <div className="container mx-auto px-4 text-center">
+          <h2 className="font-display text-3xl md:text-4xl font-bold mb-4">
+            Prêt à passer au <span className="text-gradient-accent">niveau supérieur</span> ?
+          </h2>
+          <p className="text-hero-foreground/70 text-lg mb-8 max-w-xl mx-auto">
+            Contactez-nous dès aujourd'hui et transformez votre activité.
+          </p>
+          <Button variant="accent" size="lg" asChild>
+            <Link to="/contact">
+              Contactez-nous <ArrowRight className="ml-1" size={18} />
+            </Link>
+          </Button>
+        </div>
+      </section>
+    </Layout>
+  );
+};
+
+export default Index;
