@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agency Builder | Excellence Digitale en Blanc & Lavande</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap');
+        
+        :root {
+            --pure-white: #ffffff;
+            --lavender-soft: #f8f7ff;
+            --lavender-light: #efebff;
+            --lavender-mid: #dcd3ff;
+            --lavender-primary: #9d8df1; 
+            --lavender-dark: #7c5dfa;
+            --slate-deep: #1e293b;
+        }
+
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            scroll-behavior: smooth; 
+            background-color: var(--pure-white);
+            color: var(--slate-deep);
+        }
+
+        .text-lavender { color: var(--lavender-dark); }
+        .bg-lavender { background-color: var(--lavender-dark); }
+        .border-lavender { border-color: var(--lavender-light); }
+        
+        .hero-gradient { 
+            background: radial-gradient(circle at top right, var(--lavender-soft), transparent),
+                        radial-gradient(circle at bottom left, var(--lavender-light), transparent);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(157, 141, 241, 0.2);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-12px);
+            background: var(--pure-white);
+            border-color: var(--lavender-primary);
+            box-shadow: 0 25px 50px -12px rgba(124, 93, 250, 0.15);
+        }
+
+        .bullet-point {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 1rem;
+        }
+
+        .bullet-point i {
+            color: var(--lavender-primary);
+            margin-top: 4px;
+            font-size: 0.8rem;
+        }
+
+        .btn-primary {
+            background-color: var(--lavender-dark);
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--lavender-primary);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(124, 93, 250, 0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/80 backdrop-blur-md border-b border-lavender-light">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 bg-lavender rounded-2xl flex items-center justify-center text-white shadow-lg transform -rotate-6">
+                    <i class="fas fa-rocket text-xl"></i>
+                </div>
+                <span class="text-2xl font-extrabold tracking-tight">Agency<span class="text-lavender">Builder</span></span>
+            </div>
+            
+            <div class="hidden md:flex space-x-10 font-bold text-xs uppercase tracking-[0.2em]">
+                <a href="#accueil" class="hover:text-lavender transition-colors">Accueil</a>
+                <a href="#services" class="hover:text-lavender transition-colors">Solutions</a>
+                <a href="#apropos" class="hover:text-lavender transition-colors">L'Agence</a>
+                <a href="#contact" class="hover:text-lavender transition-colors">Contact</a>
+            </div>
+
+            <div class="hidden md:block">
+                <a href="#contact" class="btn-primary px-7 py-3 rounded-2xl text-sm font-bold shadow-lg">Lancer un projet</a>
+            </div>
+
+            <button id="mobile-menu-button" class="md:hidden text-slate-900">
+                <i class="fas fa-bars-staggered text-2xl"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- SECTION 1: HERO -->
+    <section id="accueil" class="pt-48 pb-32 hero-gradient relative">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+            <div class="z-10 text-left">
+                <div class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white border border-lavender-mid text-lavender font-bold text-[10px] uppercase tracking-[0.3em] mb-8 shadow-sm">
+                    ✨ Accélérateur de croissance digitale
+                </div>
+                <h1 class="text-5xl md:text-8xl font-extrabold mb-8 leading-[1] text-slate-900">
+                    Propulsez <br><span class="text-lavender">Votre Agence</span>
+                </h1>
+                <p class="text-lg md:text-xl text-slate-500 mb-12 max-w-lg leading-relaxed font-medium">
+                    Agency Builder aide les marques à dominer leur marché grâce à des stratégies sur mesure, du développement de pointe et une gestion sociale d'élite.
+                </p>
+                <div class="flex flex-wrap gap-5">
+                    <a href="#services" class="btn-primary px-10 py-5 rounded-3xl font-bold text-lg">Nos Services</a>
+                    <a href="#contact" class="bg-white border-2 border-lavender-light text-lavender px-10 py-5 rounded-3xl font-bold text-lg hover:bg-lavender-soft transition-all">Consultation</a>
+                </div>
+            </div>
+            <div class="relative">
+                <div class="absolute inset-0 bg-lavender-mid/20 rounded-full blur-[100px]"></div>
+                <img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=800&q=80" alt="Bureau Agency Builder" class="rounded-[3rem] shadow-2xl relative z-10 border-[12px] border-white">
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: SERVICES -->
+    <section id="services" class="py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-6 text-left">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-24 gap-8">
+                <div class="max-w-2xl">
+                    <h2 class="text-4xl md:text-5xl font-extrabold mb-6">Nos expertises <span class="text-lavender">clés</span></h2>
+                    <p class="text-slate-500 text-lg">Agency Builder déploie les meilleurs outils pour votre transformation numérique.</p>
+                </div>
+                <div class="h-px bg-lavender-light flex-grow hidden md:block mb-6 ml-10"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Service 1: Site Web & SEO -->
+                <div class="glass-card p-12 rounded-[3.5rem]">
+                    <div class="w-16 h-16 bg-lavender-soft rounded-3xl flex items-center justify-center text-lavender text-3xl mb-10 shadow-inner">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3 class="text-2xl font-extrabold mb-6">Site Web & SEO</h3>
+                    <div class="space-y-6">
+                        <div class="bullet-point">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4 class="font-bold text-slate-800">Publication en ligne</h4>
+                                <p class="text-sm text-slate-500 mt-1">Déploiement immédiat sur des serveurs sécurisés pour une visibilité mondiale instantanée.</p>
+                            </div>
+                        </div>
+                        <div class="bullet-point">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4 class="font-bold text-slate-800">SEO Technique</h4>
+                                <p class="text-sm text-slate-500 mt-1">Audit complet et optimisation sémantique pour dominer la première page de Google.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 2: Développement Application -->
+                <div class="glass-card p-12 rounded-[3.5rem]">
+                    <div class="w-16 h-16 bg-lavender-soft rounded-3xl flex items-center justify-center text-lavender text-3xl mb-10 shadow-inner">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3 class="text-2xl font-extrabold mb-6">Développement App</h3>
+                    <div class="space-y-6">
+                        <div class="bullet-point">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4 class="font-bold text-slate-800">Applications Agence</h4>
+                                <p class="text-sm text-slate-500 mt-1">Développement de plateformes de gestion et d'outils clients pour automatiser votre flux de travail.</p>
+                            </div>
+                        </div>
+                        <div class="bullet-point">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4 class="font-bold text-slate-800">Performance Native</h4>
+                                <p class="text-sm text-slate-500 mt-1">Des applications fluides, rapides et robustes adaptées à tous les terminaux mobiles.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 3: Gestion Réseaux Sociaux -->
+                <div class="glass-card p-12 rounded-[3.5rem]">
+                    <div class="w-16 h-16 bg-lavender-soft rounded-3xl flex items-center justify-center text-lavender text-3xl mb-10 shadow-inner">
+                        <i class="fas fa-hashtag"></i>
+                    </div>
+                    <h3 class="text-2xl font-extrabold mb-6">Réseaux Sociaux</h3>
+                    <div class="space-y-6">
+                        <div class="bullet-point">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4 class="font-bold text-slate-800">Gestion de Marque</h4>
+                                <p class="text-sm text-slate-500 mt-1">Une curation de contenu élégante et une interaction constante avec votre audience cible.</p>
+                            </div>
+                        </div>
+                        <div class="bullet-point">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4 class="font-bold text-slate-800">Publicité Sociale</h4>
+                                <p class="text-sm text-slate-500 mt-1">Maximisation du ROI via des campagnes Facebook, Instagram et LinkedIn ultra-ciblées.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: RÉSULTATS -->
+    <section class="py-24 bg-lavender-soft/50">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h2 class="text-3xl md:text-5xl font-extrabold mb-16 italic text-slate-900">Résultats garantis par <span class="text-lavender">Agency Builder</span></h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="bg-white p-10 rounded-[2.5rem] shadow-sm">
+                    <span class="block text-5xl font-black text-lavender mb-2">98%</span>
+                    <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Fidélisation</span>
+                </div>
+                <div class="bg-white p-10 rounded-[2.5rem] shadow-sm">
+                    <span class="block text-5xl font-black text-lavender mb-2">+50</span>
+                    <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Partenaires</span>
+                </div>
+                <div class="bg-white p-10 rounded-[2.5rem] shadow-sm">
+                    <span class="block text-5xl font-black text-lavender mb-2">x4</span>
+                    <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Conversion</span>
+                </div>
+                <div class="bg-white p-10 rounded-[2.5rem] shadow-sm">
+                    <span class="block text-5xl font-black text-lavender mb-2">ROI</span>
+                    <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Mesurable</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: CONTACT -->
+    <section id="contact" class="py-32 bg-white">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-extrabold mb-4">Contactez Agency Builder</h2>
+                <p class="text-slate-500 font-medium">L'étape décisive pour le futur de votre business.</p>
+            </div>
+            
+            <form id="contactForm" class="space-y-6">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <input type="text" placeholder="Nom complet" required class="w-full p-5 bg-lavender-soft rounded-3xl outline-none focus:ring-2 focus:ring-lavender-mid border-none font-medium">
+                    <input type="email" placeholder="Email professionnel" required class="w-full p-5 bg-lavender-soft rounded-3xl outline-none focus:ring-2 focus:ring-lavender-mid border-none font-medium">
+                </div>
+                <select class="w-full p-5 bg-lavender-soft rounded-3xl outline-none focus:ring-2 focus:ring-lavender-mid border-none font-medium appearance-none">
+                    <option>Quel domaine souhaitez-vous booster ?</option>
+                    <option>Site Web & SEO</option>
+                    <option>Développement Applicatif</option>
+                    <option>Social Media Management</option>
+                </select>
+                <textarea placeholder="Votre message..." rows="4" class="w-full p-5 bg-lavender-soft rounded-3xl outline-none focus:ring-2 focus:ring-lavender-mid border-none font-medium"></textarea>
+                <button type="submit" class="w-full btn-primary py-6 rounded-3xl font-extrabold text-xl uppercase tracking-widest">
+                    Envoyer ma demande
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-20 bg-slate-900 text-white rounded-t-[5rem]">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <div class="flex flex-col items-center gap-6 mb-12">
+                <div class="w-14 h-14 bg-lavender rounded-2xl flex items-center justify-center text-white text-2xl shadow-lg shadow-lavender/20">
+                    <i class="fas fa-rocket"></i>
+                </div>
+                <span class="text-3xl font-extrabold tracking-tight">Agency<span class="text-lavender">Builder</span></span>
+            </div>
+            
+            <p class="text-slate-400 max-w-lg mx-auto mb-10 leading-relaxed font-medium italic">
+                "Agency Builder donne vie à votre vision, assurant que votre image impacte et persiste."
+            </p>
+
+            <div class="flex justify-center space-x-10 mb-16">
+                <a href="#" class="text-slate-500 hover:text-white transition-all text-xl"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="text-slate-500 hover:text-white transition-all text-xl"><i class="fab fa-linkedin"></i></a>
+                <a href="#" class="text-slate-500 hover:text-white transition-all text-xl"><i class="fab fa-twitter"></i></a>
+            </div>
+
+            <div class="text-slate-600 text-[10px] font-bold uppercase tracking-[0.5em] pt-12 border-t border-white/5">
+                &copy; 2024 Agency Builder. Architecture Digitale.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu Mobile Toggle
+        const menuBtn = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Animation Formulaire
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button');
+            btn.innerHTML = '<i class="fas fa-circle-notch fa-spin mr-3"></i> Envoi...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                btn.innerHTML = '<i class="fas fa-check-circle mr-3"></i> Demande reçue !';
+                btn.style.backgroundColor = '#10b981';
+                this.reset();
+                setTimeout(() => {
+                    btn.innerHTML = 'Envoyer ma demande';
+                    btn.style.backgroundColor = '';
+                    btn.disabled = false;
+                }, 3000);
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
